@@ -25,8 +25,7 @@ NutriTURN-Repository/
 ├── data_preprocessing/     stage 3 — the 55 pre-cutoff variables, caches, anchors, system scores
 ├── audit_pipeline/         the frozen audit method, its metrics, and the driver that runs it
 ├── audit_experiments/      one script per experiment in the paper
-├── cto_audit_proof/        added after submission — the audit applied to a third-party system (CTO)
-└── noise_null_calibration/ added after submission — noise-null calibration of event overlap
+├── rebuttal/               added during rebuttal as proof for implemented results
 ```
 
 ---
