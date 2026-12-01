@@ -1,7 +1,6 @@
 # CTO audit: one script, every number
 
-The audit of the paper applied to a system we did not build. CTO (Gao et al., 2024,
-arXiv:2406.10292) labels clinical-trial outcomes with fifteen weak labelling functions aggregated
+The audit of the paper applied to a system we did not build. CTO (Gao et al., 2024) labels clinical-trial outcomes with fifteen weak labelling functions aggregated
 by a random forest; one function, `gpt`, is LLM-derived (GPT-3.5-turbo over the two most similar
 PubMed abstracts per trial). We re-derived that function with Llama-3.1-8B-Instruct and
 Qwen2.5-7B-Instruct on the abstracts CTO released, rebuilt the system, and scored it.
