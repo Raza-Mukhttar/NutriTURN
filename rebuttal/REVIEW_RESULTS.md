@@ -506,7 +506,7 @@ Disagreement sits on the signed/NULL/UNCLEAR boundary, not on direction.
 *New.* The appendix font and spacing is fixed as per the main text font
 
 | Measured in the PDF | Submitted PDF | After the fix |
-|---|---|---|---|
+|---|---|---|
 | Main-text body font | 11.0 pt | 11.0 pt |
 | Appendix body font | 9.1 pt | 11.0 pt |
 | Main text ends on | page 8 | page 8 |
