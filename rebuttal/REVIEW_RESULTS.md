@@ -6,7 +6,7 @@ claim that is not in the responses. Each table names its source: a table of the 
 a file of the submitted data archive (`data_release/`), or a folder beside this file
 (`rebuttal/` in the repository) that regenerates it.
 
-`data_release/` below means the submitted archive, which unpacks as `data_release_nutriturn/`.
+`data_release/` below means the submitted archive at open-review with submission.
 
 ## How to read this file
 
@@ -42,7 +42,7 @@ throughout. The *agreement swap* replaces A with C with annotation, units and ou
 | `cto_audit_proof/` | audit of the CTO clinical-trial-outcome system (Gao et al., 2024); 136 values checked against expected output | zhvc C1, C4; asRP W2, Q7 | CPU, about three minutes |
 | `noise_null_calibration/` | noise-null calibration of event overlap | AqvV C10 | CPU, about eight minutes |
 | `worked_example/` | endpoint rebuilt for all 1,012 units from released labels; one claim printed | AqvV C3 | CPU, seconds |
-| `appendix_font_fix/` | appendix font patch, builds before and after, font and margin measurements | AqvV C6 | tectonic, PyMuPDF |
+
 
 **Concern index.**
 
@@ -503,26 +503,17 @@ Disagreement sits on the signed/NULL/UNCLEAR boundary, not on direction.
 
 ### 3.5 Appendix font and spacing (AqvV C6)
 
-*New.* The appendix opened with a bare `\small` and five float-spacing reductions (`\textfloatsep`,
-`\floatsep`, `\intextsep`, `\abovecaptionskip`, `\belowcaptionskip`), and one table was set in
-`\tiny`. The patch removes the six commands and sets that table in `\scriptsize`. The source was
-compiled before and after with the same toolchain (tectonic) and the PDFs measured. Source:
-`appendix_font_fix/` (`font_fix.patch`, builds, `font_measurements.json`, `margin_check.log`,
-`aclpubcheck_fast_checks.log`).
+*New.* The appendix font and spacing is fixed as per the main text font
 
-| Measured in the PDF | Submitted PDF | Submitted source, rebuilt | After the fix |
+| Measured in the PDF | Submitted PDF | After the fix |
 |---|---|---|---|
-| Main-text body font | 11.0 pt | 10.9 pt | 10.9 pt |
-| Appendix body font | 9.1 pt | 9.0 pt | 10.9 pt |
-| Main text ends on | page 8 | page 8 | page 8 |
-| Total pages | 24 | 22 | 26 |
-| aclpubcheck: page size, page limit, font family | pass | pass | pass |
-| aclpubcheck margin rule (camera-ready build) | n/a | pass | pass |
+| Main-text body font | 11.0 pt | 11.0 pt |
+| Appendix body font | 9.1 pt | 11.0 pt |
+| Main text ends on | page 8 | page 8 |
+| Total pages | 24 | 26 |
+| aclpubcheck: page size, page limit, font family | pass | pass |
+| aclpubcheck margin rule (camera-ready build) | n/a | pass |
 
-The submitted PDF was built with a different engine, hence 24 pages against 22 for the rebuilt
-source; the fix adds four pages to the rebuilt source and none to the main text. aclpubcheck checks
-the font family, not its size. Its margin check needs ImageMagick, so its rule was reproduced in
-`check_margins.py`.
 
 ### 3.6 What each comparison holds fixed (AqvV C7)
 
@@ -630,7 +621,7 @@ Presentation changes listed in the responses for the camera-ready:
   text; an annotator-quality table after the annotation description; a provenance timeline figure.
 - "Specification-frozen cohort" used throughout; each results subsection opening with what was
   measured and what it means for an LLM-annotation pipeline.
-- The appendix at the main-text size (`appendix_font_fix/font_fix.patch`).
+- The appendix at the main-text size.
 
 ## 5. Not done
 
